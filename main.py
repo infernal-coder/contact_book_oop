@@ -21,6 +21,30 @@ class Contact:
     def __str__(self):
         return f"Name: {self._name}, Mobile: {self._number}, Email: {self._email}"
 
+    @property
+    def name(self):
+        return self._name
+
+    @name.setter
+    def name(self, name: str):
+        self._name = name
+
+    @property
+    def number(self):
+        return self._number
+
+    @number.setter
+    def number(self, number: str):
+        self._number = number
+
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, email: str):
+        self._email = email
+
 
 class ContactBook:
     """
