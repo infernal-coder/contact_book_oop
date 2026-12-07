@@ -18,6 +18,9 @@ class Contact:
         self._number = number
         self._email = email
 
+    def __str__(self):
+        return f"Name: {self._name}, Mobile: {self._number}, Email: {self._email}"
+
 
 class ContactBook:
     """
@@ -26,9 +29,20 @@ class ContactBook:
     def __init__(self):
         self._contacts = []
 
+    @property
+    def contacts(self):
+        return self._contacts
 
-    def add(self, contact: Contact) -> bool:
-        ...
+    
+    def add(self, contact: Contact) -> None:
+        """
+            Description: Add a contact to the Contact Book
+            
+            :param contact: Contact to be entered
+            :type contact: Contact(name='', number='', email='')
+            :return: None
+        """
+        self._contacts.append(contact)
 
 
     def search(self, name: str) -> Contact:
@@ -45,6 +59,11 @@ class ContactBook:
 
 def main():
     print("hello, world")
+    contact1 = Contact("Akeem", "919-515-5741", "akeemf90@gmail.com")
+    contact_book = ContactBook()
+    contact_book.add(contact1)
+    for contact in contact_book.contacts:
+        print(contact)
 
 
 if __name__ == "__main__":
