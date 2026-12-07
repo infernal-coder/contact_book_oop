@@ -66,7 +66,7 @@ class ContactBook:
             :type contact: A Contact class object Contact(name='', number='', email='')
             :return: None
         """
-        self._contacts.append(contact)
+        self._contacts.append(contact.name.lower(), contact.number, contact.email)
 
 
     def search(self, name: str) -> Contact:
