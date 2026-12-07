@@ -19,7 +19,7 @@ class Contact:
         self._email = email
 
     def __str__(self):
-        return f"Name: {self._name}, Mobile: {self._number}, Email: {self._email}"
+        return f"Name: {self._name.title()}, Mobile: {self._number}, Email: {self._email}"
 
     @property
     def name(self):
