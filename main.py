@@ -1,6 +1,6 @@
-import sys
+import csv
 
- 
+
 class Contact:
     """
         Description: Contact class to store a specific contact information
@@ -50,6 +50,7 @@ class ContactBook:
     """
         Description: Class designed to store Contact class objects and perform operations against
     """
+    HEADERS = ["name", "number", "email"]
     def __init__(self):
         self._contacts = []
 
@@ -102,8 +103,12 @@ class ContactBook:
             return False
 
 
-    def save_to_file() -> bool:
-        ...
+    def save_to_file(self) -> bool:
+        with open("contacts.csv", "w") as csvfile:
+            dict_writer = csv.DictWriter(csvfile, fieldnames=ContactBook.HEADERS)
+            dict_writer.writeheader()
+            for contact in self._contacts:
+                dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
 
 
 def main():
@@ -120,7 +125,7 @@ def main():
     print("FINAL PRINT")
     for contact in contact_book._contacts:
         print(contact)
-
+    contact_book.save_to_file()
 
 
 if __name__ == "__main__":

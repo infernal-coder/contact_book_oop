@@ -1,0 +1,4 @@
+.venv
+venv
+contacts.csv
+__pycache__
