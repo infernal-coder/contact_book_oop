@@ -85,7 +85,21 @@ class ContactBook:
 
 
     def delete(self, name: str) -> bool:
-        ...
+        """
+            Delete a Contact from the ContactBook class
+            
+            :param name: Contact's name to delete
+            :type name: sre
+            :raise ValueError: If name isn't found
+            :return: True or False depending if contact was found and deleted
+            :rtype: bool
+        """
+        try:
+            self._contacts.remove(name.lower())
+            return True
+        except ValueError:
+            print("ERROR::User not found in Contacts")
+            return False
 
 
     def save_to_file() -> bool:
