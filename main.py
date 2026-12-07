@@ -63,14 +63,25 @@ class ContactBook:
             Description: Add a contact to the Contact Book
             
             :param contact: Contact to be entered
-            :type contact: Contact(name='', number='', email='')
+            :type contact: A Contact class object Contact(name='', number='', email='')
             :return: None
         """
         self._contacts.append(contact)
 
 
     def search(self, name: str) -> Contact:
-        ...
+        """
+        Description: Search through ContactBook list for a specific 'name'
+        
+        :param name: Contact's name to search for
+        :type name: str
+        :raise TypeError: If name is not an str
+        :return: A Contact class object Contact(name='', number='', email='')
+        :rtype: Contact
+        """
+        for contact in self._contacts:
+            if contact.name.lower() == name.lower():
+                return contact
 
 
     def delete(self, name: str) -> bool:
@@ -86,8 +97,9 @@ def main():
     contact1 = Contact("Akeem", "919-515-5741", "akeemf90@gmail.com")
     contact_book = ContactBook()
     contact_book.add(contact1)
-    for contact in contact_book.contacts:
-        print(contact)
+    # for contact in contact_book.contacts:
+    #     print(contact)
+    print(contact_book.search("Akeem"))
 
 
 if __name__ == "__main__":
