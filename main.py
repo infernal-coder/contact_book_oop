@@ -104,12 +104,23 @@ class ContactBook:
 
 
     def save_to_file(self) -> bool:
+        """
+        Description: Save ContactBook to CSV file
+        
+        :return: True or False if ContactBook can be saved to a file
+        :rtype: bool
+        """
+ 
         with open("contacts.csv", "w") as csvfile:
-            dict_writer = csv.DictWriter(csvfile, fieldnames=ContactBook.HEADERS)
-            dict_writer.writeheader()
-            for contact in self._contacts:
-                dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
-
+            try:
+                dict_writer = csv.DictWriter(csvfile, fieldnames=ContactBook.HEADERS)
+                dict_writer.writeheader()
+                for contact in self._contacts:
+                    dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
+                return True
+            except Exception:
+                print("ERROR::Unable to save ContactBook to file")
+                return False
 
 def main():
     print("hello, world")
