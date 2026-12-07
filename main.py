@@ -66,7 +66,7 @@ class ContactBook:
             :type contact: A Contact class object Contact(name='', number='', email='')
             :return: None
         """
-        self._contacts.append(contact.name.lower(), contact.number, contact.email)
+        self._contacts.append(Contact(contact.name.lower(), contact.number, contact.email))
 
 
     def search(self, name: str) -> Contact:
@@ -95,7 +95,7 @@ class ContactBook:
             :rtype: bool
         """
         try:
-            self._contacts.remove(name.lower())
+            self._contacts.remove(self.search(name.lower()))
             return True
         except ValueError:
             print("ERROR::User not found in Contacts")
@@ -109,11 +109,18 @@ class ContactBook:
 def main():
     print("hello, world")
     contact1 = Contact("Akeem", "919-515-5741", "akeemf90@gmail.com")
+    contact2 = Contact("Fuji", "919-515-5742", "fuji-90@gmail.com")
     contact_book = ContactBook()
     contact_book.add(contact1)
-    # for contact in contact_book.contacts:
-    #     print(contact)
+    contact_book.add(contact2)
+    for contact in contact_book._contacts:
+        print(contact)
     print(contact_book.search("Akeem"))
+    contact_book.delete("Akeem")
+    print("FINAL PRINT")
+    for contact in contact_book._contacts:
+        print(contact)
+
 
 
 if __name__ == "__main__":
