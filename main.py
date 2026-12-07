@@ -110,7 +110,6 @@ class ContactBook:
         :return: True or False if ContactBook can be saved to a file
         :rtype: bool
         """
- 
         with open("contacts.csv", "w") as csvfile:
             try:
                 dict_writer = csv.DictWriter(csvfile, fieldnames=ContactBook.HEADERS)
@@ -122,20 +121,34 @@ class ContactBook:
                 print("ERROR::Unable to save ContactBook to file")
                 return False
 
+    def print_list(self):
+        for contact in self._contacts:
+                print(contact)
+
 def main():
-    print("hello, world")
-    contact1 = Contact("Akeem", "919-515-5741", "akeemf90@gmail.com")
-    contact2 = Contact("Fuji", "919-515-5742", "fuji-90@gmail.com")
     contact_book = ContactBook()
+
+    contact1 = Contact("Emeka", "911", "emeka@gmail.com")
+    contact2 = Contact("Kandre", "112", "kandre@gmail.com")
+    contact3 = Contact("Evans", "119", "evans@gmail.com")
+    contact4 = Contact("Kendy", "7", "kendy@gmail.com")
+    contact5 = Contact("Akeem", "666", "akeem@gmail.com")
+
     contact_book.add(contact1)
     contact_book.add(contact2)
-    for contact in contact_book._contacts:
-        print(contact)
+    contact_book.add(contact3)
+    contact_book.add(contact4)
+    contact_book.add(contact5)
+
+    contact_book.print_list()
+
     print(contact_book.search("Akeem"))
     contact_book.delete("Akeem")
+
     print("FINAL PRINT")
-    for contact in contact_book._contacts:
-        print(contact)
+
+    contact_book.print_list()
+
     contact_book.save_to_file()
 
 
