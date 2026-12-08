@@ -2,18 +2,8 @@ import csv
 
 
 class Contact:
-    """
-        Description: Contact class to store a specific contact information
-        
-        :param name: Contact's name
-        :type name: str
-        :param number: Contact's number
-        :type name: str
-        :param email: Contact's email
-        :type name: str
-        :raise TypeError: If name, number or email is not an str
-    """
-    def __init__(self, name='', number='', email=''):
+    """Contact class to store a specific contact information"""
+    def __init__(self, name: str = '', number: str = '', email: str = ''):
         self._name = name
         self._number = number
         self._email = email
@@ -47,9 +37,7 @@ class Contact:
 
 
 class ContactBook:
-    """
-        Description: Class designed to store Contact class objects and perform operations against
-    """
+    """Description: Class designed to store Contact class objects and perform operations against"""
     HEADERS = ["name", "number", "email"]
     def __init__(self):
         self._contacts = []
@@ -60,26 +48,12 @@ class ContactBook:
 
     
     def add(self, contact: Contact) -> None:
-        """
-            Description: Add a contact to the Contact Book
-            
-            :param contact: Contact to be entered
-            :type contact: A Contact class object Contact(name='', number='', email='')
-            :return: None
-        """
-        self._contacts.append(Contact(contact.name, contact.number, contact.email))
+        """Add a contact to the Contact Book"""
+        self._contacts.append(contact)
 
 
     def search(self, name: str) -> Contact | None:
-        """
-        Description: Search through ContactBook list for a specific 'name'
-        
-        :param name: Contact's name to search for
-        :type name: str
-        :raise TypeError: If name is not an str
-        :return: A Contact class object Contact(name='', number='', email='')
-        :rtype: Contact
-        """
+        """Search through list for a specific 'name'"""
         for contact in self._contacts:
             if contact.name.lower() == name.lower():
                 return contact
@@ -87,74 +61,53 @@ class ContactBook:
 
 
     def delete(self, name: str) -> bool:
-        """
-            Delete a Contact from the ContactBook class
-            
-            :param name: Contact's name to delete
-            :type name: sre
-            :raise ValueError: If name isn't found
-            :return: True or False depending if contact was found and deleted
-            :rtype: bool
-        """
-        try:
-            contact = self.search(name)
-            if contact == None:
-                return False
-            self._contacts.remove(contact)
-            return True
-        except ValueError:
-            print("ERROR::User not found in Contacts")
+        """Delete a Contact from the ContactBook class"""
+        contact = self.search(name)
+        if contact == None:
             return False
+        self._contacts.remove(contact)
+        return True
 
 
     def save_to_file(self) -> bool:
-        """
-        Description: Save ContactBook to CSV file
-        
-        :return: True or False if ContactBook can be saved to a file
-        :rtype: bool
-        """
+        """Save ContactBook to CSV file"""
         try:
             with open("contacts.csv", "w", newline='', encoding="utf-8") as csvfile:
-                dict_writer = csv.DictWriter(csvfile, fieldnames=ContactBook.HEADERS)
+                dict_writer = csv.DictWriter(csvfile, fieldnames=self.HEADERS)
                 dict_writer.writeheader()
                 for contact in self._contacts:
                     dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
                 return True
         except OSError:
             print("ERROR::Unable to open file")
+            return False
         except Exception:
             print("ERROR::Unable to save ContactBook to file")
             return False
 
+
     def print_list(self):
         for contact in self._contacts:
-                print(contact)
+            print(contact)
+
 
 def main():
     contact_book = ContactBook()
 
-    contact1 = Contact("Emeka", "911", "emeka@gmail.com")
-    contact2 = Contact("Kandre", "112", "kandre@gmail.com")
-    contact3 = Contact("Evans", "119", "evans@gmail.com")
-    contact4 = Contact("Kendy", "7", "kendy@gmail.com")
-    contact5 = Contact("Akeem", "666", "akeem@gmail.com")
+    contact1 = Contact("A", "1", "a@a.com")
+    contact2 = Contact("B", "2", "b@b.com")
+    contact3 = Contact("C", "3", "c@c.com")
 
     contact_book.add(contact1)
     contact_book.add(contact2)
     contact_book.add(contact3)
-    contact_book.add(contact4)
-    contact_book.add(contact5)
 
     contact_book.print_list()
 
-    print(contact_book.search("Akeem"))
-    contact_book.delete("Akeem")
-
-    print("FINAL PRINT")
+    contact_book.delete("C")
 
     contact_book.print_list()
-
+    
     contact_book.save_to_file()
 
 
