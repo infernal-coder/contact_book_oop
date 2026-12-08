@@ -92,23 +92,23 @@ class ContactBook:
 
 
 def main():
-    contact_book = ContactBook()
+    book = ContactBook()
 
     contact1 = Contact("A", "1", "a@a.com")
     contact2 = Contact("B", "2", "b@b.com")
     contact3 = Contact("C", "3", "c@c.com")
 
-    contact_book.add(contact1)
-    contact_book.add(contact2)
-    contact_book.add(contact3)
+    book.add(contact1)
+    book.add(contact2)
+    book.add(contact3)
 
-    contact_book.print_list()
+    book.print_list()
 
-    contact_book.delete("C")
+    book.delete("C")
 
-    contact_book.print_list()
-    
-    contact_book.save_to_file()
+    book.print_list()
+
+    book.save_to_file()
 
 
 if __name__ == "__main__":
