@@ -72,8 +72,7 @@ class ContactBook:
         try:
             with open(self.FILENAME, "w", newline='', encoding="utf-8") as csvfile:
                 dict_writer = csv.DictWriter(csvfile, fieldnames=self.HEADERS)
-                if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
-                    dict_writer.writeheader()
+                dict_writer.writeheader()
                 for contact in self._contacts:
                     dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
                 return True
@@ -81,19 +80,16 @@ class ContactBook:
             print("ERROR::Unable to open file")
             return False
 
-    def load_to_file(self):
+    def load_from_file(self) -> bool:
         try:
-            with open(self.FILENAME, encoding="utf-8") as csvfile:
-                if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
-                    raise OSError
+            with open(self.FILENAME, encoding="utf-8", newline="") as csvfile:
                 dict_reader = csv.DictReader(csvfile)
                 for contact in dict_reader:
                     self._contacts.append(Contact(contact["name"], contact["number"], contact["email"]))
+                return True
         except FileNotFoundError:
-            pass
-        except OSError:
-            print("ERROR::Unable to open file")
             return False
+
 
     def print_list(self):
         for contact in self._contacts:
@@ -104,7 +100,7 @@ def main():
     MENU = """1) ADD\n2) SEARCH\n3) DELETE\n4) LIST\n5) SAVE\n6) QUIT\n> """
     book = ContactBook()
 
-    book.load_to_file()
+    book.load_from_file()
 
     while True:
         try:
@@ -136,8 +132,8 @@ def main():
                     else:
                         print("Unable to save file.")
                 case 6:
-                    save = input("Save before exiting? y/n").lower()
-                    if save == "y":
+                    save = input("Save before exiting? (y/n): ").strip().lower()
+                    if save == "y" or "yes":
                         if book.save_to_file():
                             print("File saved.")
                         else:
