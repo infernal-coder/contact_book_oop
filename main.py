@@ -86,12 +86,14 @@ class ContactBook:
             with open(self.FILENAME, encoding="utf-8") as csvfile:
                 if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
                     raise OSError
-                dict_reader = csv.DictReader(csvfile, fieldnames=self.HEADERS)
+                dict_reader = csv.DictReader(csvfile)
                 for contact in dict_reader:
-                    if contact["name"] != "name":
-                        self._contacts.append(Contact(contact["name"], contact["number"], contact["email"]))
+                    self._contacts.append(Contact(contact["name"], contact["number"], contact["email"]))
         except FileNotFoundError:
             pass
+        except OSError:
+            print("ERROR::Unable to open file")
+            return False
 
     def print_list(self):
         for contact in self._contacts:
@@ -134,6 +136,12 @@ def main():
                     else:
                         print("Unable to save file.")
                 case 6:
+                    save = input("Save before exiting? y/n").lower()
+                    if save == "y":
+                        if book.save_to_file():
+                            print("File saved.")
+                        else:
+                            print("Unable to save file.")
                     break
                 case _:
                     print("Invalid input, select 1 - 6")
