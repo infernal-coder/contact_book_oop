@@ -82,13 +82,16 @@ class ContactBook:
             return False
 
     def load_to_file(self):
-        with open(self.FILENAME, encoding="utf-8") as csvfile:
-            if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
-                raise OSError
-            dict_reader = csv.DictReader(csvfile, fieldnames=self.HEADERS)
-            for contact in dict_reader:
-                if contact["name"] != "name":
-                    self._contacts.append(Contact(contact["name"], contact["number"], contact["email"]))
+        try:
+            with open(self.FILENAME, encoding="utf-8") as csvfile:
+                if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
+                    raise OSError
+                dict_reader = csv.DictReader(csvfile, fieldnames=self.HEADERS)
+                for contact in dict_reader:
+                    if contact["name"] != "name":
+                        self._contacts.append(Contact(contact["name"], contact["number"], contact["email"]))
+        except FileNotFoundError:
+            pass
 
     def print_list(self):
         for contact in self._contacts:
