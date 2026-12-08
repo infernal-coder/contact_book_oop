@@ -37,7 +37,7 @@ class Contact:
 
 
 class ContactBook:
-    """Description: Class designed to store Contact class objects and perform operations against"""
+    """Class designed to store Contact class objects and perform operations against"""
     HEADERS = ["name", "number", "email"]
     def __init__(self):
         self._contacts = []
@@ -46,11 +46,9 @@ class ContactBook:
     def contacts(self):
         return self._contacts
 
-    
     def add(self, contact: Contact) -> None:
         """Add a contact to the Contact Book"""
         self._contacts.append(contact)
-
 
     def search(self, name: str) -> Contact | None:
         """Search through list for a specific 'name'"""
@@ -59,15 +57,13 @@ class ContactBook:
                 return contact
         return None
 
-
     def delete(self, name: str) -> bool:
         """Delete a Contact from the ContactBook class"""
         contact = self.search(name)
-        if contact == None:
+        if contact is None:
             return False
         self._contacts.remove(contact)
         return True
-
 
     def save_to_file(self) -> bool:
         """Save ContactBook to CSV file"""
@@ -81,10 +77,6 @@ class ContactBook:
         except OSError:
             print("ERROR::Unable to open file")
             return False
-        except Exception:
-            print("ERROR::Unable to save ContactBook to file")
-            return False
-
 
     def print_list(self):
         for contact in self._contacts:
