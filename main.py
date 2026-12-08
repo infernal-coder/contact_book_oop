@@ -97,7 +97,7 @@ class ContactBook:
             :rtype: bool
         """
         try:
-            contact = self.search(name.lower())
+            contact = self.search(name)
             if contact == None:
                 return False
             self._contacts.remove(contact)
