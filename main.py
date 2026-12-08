@@ -70,7 +70,7 @@ class ContactBook:
     def save_to_file(self) -> bool:
         """Save ContactBook to CSV file"""
         try:
-            with open(self.FILENAME, "a", newline='', encoding="utf-8") as csvfile:
+            with open(self.FILENAME, "w", newline='', encoding="utf-8") as csvfile:
                 dict_writer = csv.DictWriter(csvfile, fieldnames=self.HEADERS)
                 if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
                     dict_writer.writeheader()
@@ -96,26 +96,46 @@ class ContactBook:
 
 
 def main():
+    MENU = """1) ADD\n2) SEARCH\n3) DELETE\n4) LIST\n5) SAVE\n6) QUIT\n> """
     book = ContactBook()
-
-    # contact1 = Contact("A", "1", "a@a.com")
-    # contact2 = Contact("B", "2", "b@b.com")
-    # contact3 = Contact("C", "3", "c@c.com")
-
-    # book.add(contact1)
-    # book.add(contact2)
-    # book.add(contact3)
-
-    # book.print_list()
-
-    # book.delete("C")
-
-    # book.print_list()
-
     book.load_to_file()
-    book.print_list()
 
-    # book.save_to_file()
+    while True:
+        try:
+            choice: int = int(input(MENU))
+            match choice:
+                case 1:
+                    name: str = input("Name: ")
+                    number: str = input("Number: ")
+                    email: str = input("Email: ")
+                    book.add(Contact(name,number,email))
+                case 2:
+                    name = input("Name to search: ")
+                    contact = book.search(name)
+                    if contact is None:
+                        print("Name not found.")
+                    else:
+                        print(contact)
+                case 3:
+                    name = input("Name to delete: ")
+
+                    if book.delete(name):
+                        print("Contact deleted.")
+                    else:
+                        print("Contact does not exist.")
+                case 4:
+                    book.print_list()
+                case 5:
+                    if book.save_to_file():
+                        print("File saved.")
+                    else:
+                        print("Unable to save file.")
+                case 6:
+                    break
+                case _:
+                    print("Invalid input, select 1 - 6")
+        except ValueError:
+            print("Invalid input, select 1 - 6")
 
 
 if __name__ == "__main__":
