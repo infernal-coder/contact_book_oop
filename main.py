@@ -70,9 +70,9 @@ class ContactBook:
     def save_to_file(self) -> bool:
         """Save ContactBook to CSV file"""
         try:
-            with open(self.FILENAME, "w", newline='', encoding="utf-8") as csvfile:
+            with open(self.FILENAME, "a", newline='', encoding="utf-8") as csvfile:
                 dict_writer = csv.DictWriter(csvfile, fieldnames=self.HEADERS)
-                if os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
+                if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
                     dict_writer.writeheader()
                 for contact in self._contacts:
                     dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
@@ -80,6 +80,15 @@ class ContactBook:
         except OSError:
             print("ERROR::Unable to open file")
             return False
+
+    def load_to_file(self):
+        with open(self.FILENAME, encoding="utf-8") as csvfile:
+            if not os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
+                raise OSError
+            dict_reader = csv.DictReader(csvfile, fieldnames=self.HEADERS)
+            for contact in dict_reader:
+                if contact["name"] != "name":
+                    self._contacts.append(Contact(contact["name"], contact["number"], contact["email"]))
 
     def print_list(self):
         for contact in self._contacts:
@@ -89,21 +98,24 @@ class ContactBook:
 def main():
     book = ContactBook()
 
-    contact1 = Contact("A", "1", "a@a.com")
-    contact2 = Contact("B", "2", "b@b.com")
-    contact3 = Contact("C", "3", "c@c.com")
+    # contact1 = Contact("A", "1", "a@a.com")
+    # contact2 = Contact("B", "2", "b@b.com")
+    # contact3 = Contact("C", "3", "c@c.com")
 
-    book.add(contact1)
-    book.add(contact2)
-    book.add(contact3)
+    # book.add(contact1)
+    # book.add(contact2)
+    # book.add(contact3)
 
+    # book.print_list()
+
+    # book.delete("C")
+
+    # book.print_list()
+
+    book.load_to_file()
     book.print_list()
 
-    book.delete("C")
-
-    book.print_list()
-
-    book.save_to_file()
+    # book.save_to_file()
 
 
 if __name__ == "__main__":
