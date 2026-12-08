@@ -19,7 +19,7 @@ class Contact:
         self._email = email
 
     def __str__(self):
-        return f"Name: {self._name.title()}, Mobile: {self._number}, Email: {self._email}"
+        return f"Name: {self._name}, Mobile: {self._number}, Email: {self._email}"
 
     @property
     def name(self):
@@ -67,7 +67,7 @@ class ContactBook:
             :type contact: A Contact class object Contact(name='', number='', email='')
             :return: None
         """
-        self._contacts.append(Contact(contact.name.lower(), contact.number, contact.email))
+        self._contacts.append(Contact(contact.name, contact.number, contact.email))
 
 
     def search(self, name: str) -> Contact | None:
