@@ -11,7 +11,7 @@ class Contact:
         :type name: str
         :param email: Contact's email
         :type name: str
-        :raise TypeError: If name, number or email is not an int
+        :raise TypeError: If name, number or email is not an str
     """
     def __init__(self, name='', number='', email=''):
         self._name = name
