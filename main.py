@@ -98,6 +98,7 @@ class ContactBook:
 def main():
     MENU = """1) ADD\n2) SEARCH\n3) DELETE\n4) LIST\n5) SAVE\n6) QUIT\n> """
     book = ContactBook()
+
     book.load_to_file()
 
     while True:
@@ -118,7 +119,6 @@ def main():
                         print(contact)
                 case 3:
                     name = input("Name to delete: ")
-
                     if book.delete(name):
                         print("Contact deleted.")
                     else:
