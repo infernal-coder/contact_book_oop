@@ -70,7 +70,7 @@ class ContactBook:
         self._contacts.append(Contact(contact.name.lower(), contact.number, contact.email))
 
 
-    def search(self, name: str) -> Contact:
+    def search(self, name: str) -> Contact | None:
         """
         Description: Search through ContactBook list for a specific 'name'
         
@@ -83,6 +83,7 @@ class ContactBook:
         for contact in self._contacts:
             if contact.name.lower() == name.lower():
                 return contact
+        return None
 
 
     def delete(self, name: str) -> bool:
@@ -96,7 +97,10 @@ class ContactBook:
             :rtype: bool
         """
         try:
-            self._contacts.remove(self.search(name.lower()))
+            contact = self.search(name.lower())
+            if contact == None:
+                return False
+            self._contacts.remove(contact)
             return True
         except ValueError:
             print("ERROR::User not found in Contacts")
