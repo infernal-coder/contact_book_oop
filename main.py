@@ -1,4 +1,5 @@
 import csv
+import os
 
 
 class Contact:
@@ -39,6 +40,7 @@ class Contact:
 class ContactBook:
     """Class designed to store Contact class objects and perform operations against"""
     HEADERS = ["name", "number", "email"]
+    FILENAME = "contacts.csv"
     def __init__(self):
         self._contacts = []
 
@@ -68,9 +70,10 @@ class ContactBook:
     def save_to_file(self) -> bool:
         """Save ContactBook to CSV file"""
         try:
-            with open("contacts.csv", "w", newline='', encoding="utf-8") as csvfile:
+            with open(self.FILENAME, "w", newline='', encoding="utf-8") as csvfile:
                 dict_writer = csv.DictWriter(csvfile, fieldnames=self.HEADERS)
-                dict_writer.writeheader()
+                if os.path.isfile(self.FILENAME) or os.path.getsize(self.FILENAME) == 0:
+                    dict_writer.writeheader()
                 for contact in self._contacts:
                     dict_writer.writerow({"name": contact.name, "number": contact.number, "email": contact.email})
                 return True
