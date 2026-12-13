@@ -1,6 +1,5 @@
 import csv
-import os
-
+from email_validator import validate_email, EmailNotValidError
 
 class Contact:
     """Contact class to store a specific contact information"""
@@ -110,6 +109,12 @@ def main():
                     name: str = input("Name: ")
                     number: str = input("Number: ")
                     email: str = input("Email: ")
+                    try:
+                        emailinfo = validate_email(email, check_deliverability=False)
+                        email = emailinfo.normalized
+                    except EmailNotValidError as e:
+                        print(f"ERROR::Unable to add email address: {str(e)}")
+                        continue
                     book.add(Contact(name,number,email))
                 case 2:
                     name = input("Name to search: ")
